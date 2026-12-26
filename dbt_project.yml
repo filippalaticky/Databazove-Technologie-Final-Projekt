@@ -1,0 +1,23 @@
+name: "f1_dbt"
+version: "1.0.0"
+config-version: 2
+
+profile: "f1_dbt"
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  f1_dbt:
+    staging:            # SILVER vrstva
+      +schema: silver
+      +materialized: view
+    marts:              # GOLD vrstva (hviezdicova schema)
+      +schema: gold
+      +materialized: table
+    reporting:          # agregacie pre grafy
+      +schema: reporting
+      +materialized: view

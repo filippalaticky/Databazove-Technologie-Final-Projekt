@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: bronze
+    tables:
+      - name: circuits
+      - name: constructors
+      - name: drivers
+      - name: races
+      - name: status
+      - name: results
+      - name: sprint_results
