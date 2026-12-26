@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: dim_driver
+    columns:
+      - name: driver_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_constructor
+    columns:
+      - name: constructor_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_circuit
+    columns:
+      - name: circuit_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_status
+    columns:
+      - name: status_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    columns:
+      - name: date_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_results
+    columns:
+      - name: result_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: driver_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_driver')
+                field: driver_id
+
+      - name: constructor_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_constructor')
+                field: constructor_id
+
+      - name: circuit_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_circuit')
+                field: circuit_id
+
+      - name: status_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_status')
+                field: status_id
+
+      - name: date_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+
+      - name: total_points
+        data_tests:
+          - not_null
