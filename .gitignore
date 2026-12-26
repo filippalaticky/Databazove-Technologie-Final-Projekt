@@ -4,3 +4,4 @@ logs/
 dbt_packages/
 profiles.yml
 .user.yml
+.venv/
