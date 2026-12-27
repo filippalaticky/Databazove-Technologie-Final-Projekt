@@ -1,4 +1,4 @@
--- ako jazdec skoncil preteky, SCD typ 0
+-- ako jazdec skoncil preteky, SCD typ 0 (slowly changing dimension)
 select
     status_id,
     status_name,
