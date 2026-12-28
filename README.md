@@ -48,6 +48,8 @@ Dataset má 14 CSV súborov, použili sme 7 z nich.
 | `circuits` | 77 | okruhy: názov, mesto, krajina, nadmorská výška |
 | `status` | 139 | ako jazdec skončil, napr. v cieli, porucha motora, nehoda |
 
+Zvyšných 7 tabuliek sme nepoužili, lebo ich naša analýza nepotrebovala: `qualifying` (kvalifikácia), `lap_times` (časy kôl), `pit_stops` (zastávky v boxoch), `driver_standings` a `constructor_standings` (priebežné poradie jazdcov a tímov), `constructor_results` (body tímov) a `seasons` (zoznam sezón).
+
 ### ERD pôvodnej štruktúry
 
 <p align="center">
@@ -140,6 +142,15 @@ Dimenzie a fakty sú v `models/marts` a ukladajú sa ako tabuľky. Nastavené je
 ```
 
 Naplnia sa príkazom `dbt build`. Ten modely spustí v správnom poradí podľa `ref()` a hneď spustí aj testy. Pri každom spustení sa tabuľky vytvoria nanovo, takže nevzniknú duplicitné riadky.
+
+Tabuľka faktov sa napĺňa spojením troch staging modelov. `left join` ponechá aj preteky, ktoré šprint nemali:
+
+```sql
+    from {{ ref('stg_results') }} r
+    join {{ ref('stg_races') }} ra on ra.race_id = r.race_id
+    left join {{ ref('stg_sprint_results') }} s
+        on s.race_id = r.race_id and s.driver_id = r.driver_id
+```
 
 **Validácia.** V `models/schema.yml` je 23 testov:
 
@@ -383,8 +394,7 @@ Na konci má `dbt build` vypísať `PASS=41 ERROR=0`.
 
 ## 6. Použitie AI
 
-
-Pri vypracovaní projektu bol použitý model generatívnej umelej inteligencie Claude Sonnet 5.6 ako pomocný nástroj pri riešení najnáročnejších technických častí projektu. Jeho pomoc bola využitá predovšetkým pri návrhu faktovej tabuľky `fact_results`, pochopení granularity dátového modelu, implementácii analytických SQL dotazov využívajúcich window functions (`SUM() OVER`, `LAG()`), riešení časovej dimenzie a časových pásiem a pri tvorbe komplexnejších analytických reportov. AI slúžila najmä na vysvetľovanie princípov, objasňovanie postupov a konzultáciu možných riešení v oblastiach, ktorým sme spočiatku úplne nerozumeli. Finálna implementácia jednotlivých častí projektu bola realizovaná nami. AI nebola použitá na samostatné vygenerovanie celého kódu ani projektu.
+Pri vypracovaní projektu bol použitý model generatívnej umelej inteligencie **Claude Sonnet 5.6** ako pomocný nástroj pri riešení najnáročnejších technických častí projektu. Jeho pomoc bola využitá predovšetkým pri návrhu faktovej tabuľky `fact_results`, pochopení granularity dátového modelu, implementácii analytických SQL dotazov využívajúcich window functions (`SUM() OVER`, `LAG()`), riešení časovej dimenzie a časových pásiem a pri tvorbe komplexnejších analytických reportov. AI slúžila najmä na vysvetľovanie princípov, objasňovanie postupov a konzultáciu možných riešení v oblastiach, ktorým sme spočiatku úplne nerozumeli. Finálna implementácia jednotlivých častí projektu bola realizovaná nami. AI nebola použitá na samostatné vygenerovanie celého kódu ani projektu.
 
 
 ---
