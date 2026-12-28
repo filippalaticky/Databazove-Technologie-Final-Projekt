@@ -331,20 +331,60 @@ Miesto na štarte veľmi rozhoduje. Z prvého miesta pochádza 481 víťazstiev 
 └── README.md
 ```
 
-Súbor `profiles.yml` s prihlásením do databázy v repozitári nie je, lebo obsahuje heslo. Treba si vytvoriť vlastný s profilom `f1_dbt`, databázou `f1` a schémou `dbt`.
+### Čo treba mať
 
-```bash
+- PostgreSQL 16 alebo novší (použili sme 18.6) a `psql`
+- Python 3.12
+- `dbt-core` 1.12 a adaptér `dbt-postgres` 1.11, ďalšie dbt balíky netreba
+
+### Spustenie
+
+**1. Inštalácia dbt (Windows)**
+
+```powershell
+py -3.12 -m venv venv
+venv\Scripts\activate
+pip install "dbt-core<2" dbt-postgres
+```
+
+**2. Pripojenie k databáze**
+
+V koreni projektu treba vytvoriť súbor `profiles.yml`. V repozitári nie je, lebo obsahuje heslo:
+
+```yaml
+f1_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: postgres
+      password: "VASE_HESLO"
+      dbname: f1
+      schema: dbt
+      threads: 4
+```
+
+**3. Import dát, modely a testy**
+
+Príkazy sa spúšťajú z koreňa projektu:
+
+```powershell
 psql -U postgres -c "CREATE DATABASE f1;"
 psql -U postgres -d f1 -f ingestion/1_ingestion.sql
 dbt debug
 dbt build
 ```
 
+Na konci má `dbt build` vypísať `PASS=41 ERROR=0`.
+
 ---
 
 ## 6. Použitie AI
 
 
+Pri vypracovaní projektu bol použitý model generatívnej umelej inteligencie Claude Sonnet 5.6 ako pomocný nástroj pri riešení najnáročnejších technických častí projektu. Jeho pomoc bola využitá predovšetkým pri návrhu faktovej tabuľky `fact_results`, pochopení granularity dátového modelu, implementácii analytických SQL dotazov využívajúcich window functions (`SUM() OVER`, `LAG()`), riešení časovej dimenzie a časových pásiem a pri tvorbe komplexnejších analytických reportov. AI slúžila najmä na vysvetľovanie princípov, objasňovanie postupov a konzultáciu možných riešení v oblastiach, ktorým sme spočiatku úplne nerozumeli. Finálna implementácia jednotlivých častí projektu bola realizovaná nami. AI nebola použitá na samostatné vygenerovanie celého kódu ani projektu.
 ---
 
 **Autori:** Filip Palatický a Daniel Ďurčovič
