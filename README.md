@@ -385,6 +385,8 @@ Na konci má `dbt build` vypísať `PASS=41 ERROR=0`.
 
 
 Pri vypracovaní projektu bol použitý model generatívnej umelej inteligencie Claude Sonnet 5.6 ako pomocný nástroj pri riešení najnáročnejších technických častí projektu. Jeho pomoc bola využitá predovšetkým pri návrhu faktovej tabuľky `fact_results`, pochopení granularity dátového modelu, implementácii analytických SQL dotazov využívajúcich window functions (`SUM() OVER`, `LAG()`), riešení časovej dimenzie a časových pásiem a pri tvorbe komplexnejších analytických reportov. AI slúžila najmä na vysvetľovanie princípov, objasňovanie postupov a konzultáciu možných riešení v oblastiach, ktorým sme spočiatku úplne nerozumeli. Finálna implementácia jednotlivých častí projektu bola realizovaná nami. AI nebola použitá na samostatné vygenerovanie celého kódu ani projektu.
+
+
 ---
 
 **Autori:** Filip Palatický a Daniel Ďurčovič
